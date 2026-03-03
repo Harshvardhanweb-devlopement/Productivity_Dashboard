@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productivity Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+  href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+  rel="stylesheet"
+/>
+<link rel="shortcut icon" href="https://www.pngitem.com/pimgs/m/33-337326_dashboard-icon-transparent-performance-indicator-png-png-download.png" type="image/x-icon">
+</head>
+<body>
+    <div id="main">
+         <section class="allElems">
+        <div class="dashboard-hero">
+            <div class="hero-top">
+                <h1>Productivity Dashboard</h1>
+                <button id="refresh-weather" type="button">Refresh Weather</button>
+            </div>
+            <div class="hero-body">
+                <div class="hero-left">
+                    <p class="hero-date">--</p>
+                    <h2 class="hero-time">--:--:--</h2>
+                    <p class="hero-day">--</p>
+                    <p class="hero-location">Detecting location...</p>
+                </div>
+                <div class="hero-right">
+                    <p class="hero-temp">--&deg;C</p>
+                    <p class="hero-condition">--</p>
+                    <p>Humidity: <span class="hero-humidity">--%</span></p>
+                    <p>Wind: <span class="hero-wind">-- km/h</span></p>
+                </div>
+            </div>
+            <p class="hero-status">Weather loading...</p>
+        </div>
+        <div class="todo elem" id="0"><img src="https://images.unsplash.com/photo-1515847049296-a281d6401047?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="To do list"><h2>To Do List</h2></div>    
+        <div class="daily elem" id="1"><img src="https://images.unsplash.com/photo-1676042339007-085a8f99c469?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Daily planner"><h2>Daily Planner</h2></div>    
+        <div class="moti elem" id="2"><img src="https://images.unsplash.com/photo-1617251137884-f135eccf6942?q=80&w=764&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Motivation"><h2>Motivation</h2></div>    
+        <div class="pomo elem" id="3"><img src="https://images.unsplash.com/photo-1641567926412-7a6158b8e81f?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Pomodoro timer"><h2>Pomodoro Timer</h2></div>    
+        <div class="goals elem" id="4"><img src="https://images.unsplash.com/photo-1653432085209-18f6717d8649?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjB8fHRvJTIwZG8lMjBwbGFubmVyfGVufDB8fDB8fHww" alt="Daily goals"><h2>Daily Goals</h2></div>    
+        </section>
+
+        <section class="fullElem todo-list-fullpage">
+            <button class="back"id="0" ><i class="ri-close-large-line"></i></button>
+             <h2>Your Personalized Task List</h2>
+            <div class="todo-container">
+                <div class="addTask">
+
+                    <form>
+                        <input  id="task-input" type="text" placeholder="Enter Task">
+                        <textarea placeholder="Enter details (optional)" id="task-details-input" cols="30" rows="9"></textarea>
+                         <div class="mark-imp" >
+                            <input type="checkbox" name="" id="check">
+                            <label for="check">Mark as Important</label>
+                        </div>
+                        <button type="submit">Add Task</button>
+                    
+                    </form>
+                </div>
+
+                <div class="allTask">
+                 </div>
+            </div>
+            </section>
+        <section class="fullElem daily-planner-fullpage">
+            <button class="back"id="1" ><i class="ri-close-large-line"></i></button> 
+            <h2>Plan your Day to be more Productive</h2>
+            <div class="planner-toolbar">
+                <div class="planner-meta">
+                    <p class="planner-date"></p>
+                    <p class="planner-stats">0 of 24 slots completed</p>
+                </div>
+                <div class="planner-actions">
+                    <button class="planner-btn" id="focusCurrentHour" type="button">Current Hour</button>
+                    <button class="planner-btn" id="clearCompleted" type="button">Clear Completed</button>
+                    <button class="planner-btn danger" id="clearPlanner" type="button">Clear All</button>
+                </div>
+            </div>
+            <div class="planner-progress">
+                <div class="planner-progress-fill"></div>
+            </div>
+            <div class="planner-filter">
+                <button class="planner-filter-btn active" data-filter="all" type="button">All</button>
+                <button class="planner-filter-btn" data-filter="planned" type="button">Planned</button>
+                <button class="planner-filter-btn" data-filter="done" type="button">Done</button>
+            </div>
+            <div class="day-planner">
+                
+            </div>
+        </section>
+        <section class="fullElem motivational full-page">
+            <button class="back"id="2" ><i class="ri-close-large-line"></i></button>
+            <div class="motivation-container ">
+                <div class="motivational-wrapper"></div>
+            </div>
+             <h1>Motivational Quote</h1>
+             
+            </section>
+        <section class="fullElem pomodoro-fullpage full-page">
+            <button class="back"id="3" ><i class="ri-close-large-line"></i></button>
+            <h1>Pomodoro Focus Timer</h1>
+            <div class="pomodoro-layout">
+                <div class="pomodoro-main-card">
+                    <div class="pomo-mode-tabs">
+                        <button class="pomo-mode-btn active" data-mode="focus" type="button">Focus</button>
+                        <button class="pomo-mode-btn" data-mode="shortBreak" type="button">Short Break</button>
+                        <button class="pomo-mode-btn" data-mode="longBreak" type="button">Long Break</button>
+                    </div>
+                    <div class="pomo-ring-wrap">
+                        <svg class="pomo-ring" viewBox="0 0 280 280" aria-hidden="true">
+                            <circle class="pomo-ring-bg" cx="140" cy="140" r="118"></circle>
+                            <circle class="pomo-ring-progress" cx="140" cy="140" r="118"></circle>
+                        </svg>
+                        <div class="pomo-time-display">
+                            <p class="pomo-current-label">Focus Session</p>
+                            <h2 class="pomo-time-value">25:00</h2>
+                            <p class="pomo-cycle-meta">Cycle 1 of 4</p>
+                        </div>
+                    </div>
+                    <div class="pomo-controls">
+                        <button class="pomo-ctrl start" data-action="start" type="button">Start</button>
+                        <button class="pomo-ctrl pause" data-action="pause" type="button">Pause</button>
+                        <button class="pomo-ctrl reset" data-action="reset" type="button">Reset</button>
+                        <button class="pomo-ctrl skip" data-action="skip" type="button">Skip</button>
+                    </div>
+                    <p class="pomo-status-msg">Ready to focus.</p>
+                </div>
+                <aside class="pomodoro-side-card">
+                    <h3>Session Settings</h3>
+                    <div class="pomo-settings-grid">
+                        <label>Focus (min)
+                            <input id="pomo-focus-min" type="number" min="1" max="120" value="25">
+                        </label>
+                        <label>Short Break (min)
+                            <input id="pomo-short-min" type="number" min="1" max="60" value="5">
+                        </label>
+                        <label>Long Break (min)
+                            <input id="pomo-long-min" type="number" min="1" max="90" value="15">
+                        </label>
+                        <label>Long Break Every
+                            <input id="pomo-cycles" type="number" min="2" max="12" value="4">
+                        </label>
+                    </div>
+                    <div class="pomo-toggle-list">
+                        <label><input id="pomo-auto-break" type="checkbox"> Auto start breaks</label>
+                        <label><input id="pomo-auto-focus" type="checkbox"> Auto start focus</label>
+                    </div>
+                    <div class="pomo-setting-actions">
+                        <button id="pomo-save-settings" type="button">Save Settings</button>
+                        <button id="pomo-reset-settings" type="button">Reset Defaults</button>
+                    </div>
+                    <div class="pomo-stats">
+                        <p>Today Focused: <span id="pomo-today-focus">0 min</span></p>
+                        <p>Today Sessions: <span id="pomo-today-sessions">0</span></p>
+                        <p>Total Sessions: <span id="pomo-total-sessions">0</span></p>
+                    </div>
+                </aside>
+            </div>
+        </section>
+        <section class="fullElem goals-fullpage full-page">
+            <button class="back"id="4" ><i class="ri-close-large-line"></i></button>
+            <h1>Daily Goals Dashboard</h1>
+            <div class="goals-layout">
+                <div class="goals-form-card">
+                    <h3>Add New Goal</h3>
+                    <form class="goals-form">
+                        <input id="goal-title" type="text" placeholder="Goal title (e.g. Complete 3 chapters)" required>
+                        <textarea id="goal-note" rows="4" placeholder="Short note (optional)"></textarea>
+                        <div class="goals-form-grid">
+                            <label>Category
+                                <select id="goal-category">
+                                    <option value="Study">Study</option>
+                                    <option value="Work">Work</option>
+                                    <option value="Health">Health</option>
+                                    <option value="Personal">Personal</option>
+                                </select>
+                            </label>
+                            <label>Target
+                                <input id="goal-target" type="number" min="1" max="500" value="1">
+                            </label>
+                            <label>Start Progress
+                                <input id="goal-progress" type="number" min="0" max="500" value="0">
+                            </label>
+                        </div>
+                        <label class="goal-priority">
+                            <input id="goal-priority" type="checkbox">
+                            Mark as high priority
+                        </label>
+                        <button type="submit">Add Goal</button>
+                    </form>
+                </div>
+                <div class="goals-board-card">
+                    <div class="goals-board-header">
+                        <p class="goals-date-label"></p>
+                        <div class="goals-summary">
+                            <p><span id="goals-total">0</span>Total</p>
+                            <p><span id="goals-pending">0</span>Pending</p>
+                            <p><span id="goals-completed">0</span>Completed</p>
+                            <p><span id="goals-progress">0%</span>Progress</p>
+                        </div>
+                        <div class="goals-toolbar">
+                            <button class="goals-filter-btn active" data-filter="all" type="button">All</button>
+                            <button class="goals-filter-btn" data-filter="pending" type="button">Pending</button>
+                            <button class="goals-filter-btn" data-filter="completed" type="button">Completed</button>
+                            <button class="goals-filter-btn" data-filter="priority" type="button">Priority</button>
+                            <button class="goals-clear-btn" id="goals-clear-completed" type="button">Clear Completed</button>
+                        </div>
+                    </div>
+                    <div class="goals-list"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
